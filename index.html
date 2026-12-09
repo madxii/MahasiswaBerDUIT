@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Dompet Kampus — Money Management</title>
+  <style>
+    :root{color-scheme:light;--ink:#172321;--muted:#788581;--line:#e9eeeb;--paper:#fff;--canvas:#f5f7f5;--green:#24745d;--green-dark:#155941;--green-soft:#e8f3ed;--red:#ca6155;--red-soft:#fff0ed;--shadow:0 12px 40px rgba(25,49,40,.055)}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+    .app{max-width:1420px;margin:0 auto;padding:34px 46px 64px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}.brand-mark{display:grid;width:42px;height:42px;place-items:center;border-radius:15px;background:var(--green);color:white;font-size:20px;box-shadow:0 7px 18px #24745d33}.brand-name{display:block;font-weight:750;letter-spacing:-.045em;font-size:18px}.brand-sub{display:block;margin-top:2px;color:var(--muted);font-size:11px;letter-spacing:.02em}.top-actions{display:flex;align-items:center;gap:10px}.today{margin-right:10px;color:var(--muted);font-size:13px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-weight:650;font-size:13px;transition:transform .15s ease,background .15s ease}.btn:hover{transform:translateY(-1px)}.btn-primary{border-color:var(--green);background:var(--green);color:white}.btn-primary:hover{background:var(--green-dark)}.btn-small{min-height:34px;padding:0 11px;border-radius:10px;font-size:12px}.icon{font-size:17px;line-height:1}
+    .welcome{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}.eyebrow{margin:0 0 8px;color:var(--green);font-size:11px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}h1{margin:0;font-size:clamp(25px,3vw,35px);letter-spacing:-.055em;line-height:1.12}.welcome p:last-child{margin:9px 0 0;color:var(--muted);font-size:14px}
+    .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:17px}.card{border:1px solid rgba(226,233,229,.8);border-radius:20px;background:var(--paper);box-shadow:var(--shadow)}
+    .stat{position:relative;grid-column:span 4;min-height:148px;padding:22px 23px;overflow:hidden}.stat.primary{border:0;background:linear-gradient(128deg,#1e6b53,#348b6e);color:white}.stat.primary:after{position:absolute;right:-23px;bottom:-61px;width:180px;height:180px;border:1px solid #ffffff29;border-radius:50%;content:"";box-shadow:0 0 0 23px #ffffff0b,0 0 0 48px #ffffff09}.stat-label{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:600}.stat.primary .stat-label{color:#ffffffc7}.stat-icon{display:grid;width:33px;height:33px;place-items:center;border-radius:11px;background:var(--green-soft);color:var(--green);font-size:16px}.stat.primary .stat-icon{background:#ffffff2b;color:white}.stat-value{position:relative;z-index:1;margin-top:17px;font-size:clamp(22px,2.3vw,29px);font-weight:750;letter-spacing:-.05em}.stat-caption{margin-top:5px;color:var(--muted);font-size:11px}.stat.primary .stat-caption{color:#ffffffbd}
+    .panel{padding:22px 23px}.budget-panel{grid-column:span 7;min-height:220px}.spending-panel{grid-column:span 5;min-height:220px}.panel-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}.panel-title{margin:0;font-size:15px;font-weight:730;letter-spacing:-.025em}.panel-subtitle{margin:5px 0 0;color:var(--muted);font-size:12px}.month-chip{padding:7px 10px;border:1px solid var(--line);border-radius:9px;color:#60706a;font-size:11px;white-space:nowrap}.budget-amounts{display:flex;align-items:baseline;gap:6px;margin-top:24px}.budget-spent{font-size:24px;font-weight:750;letter-spacing:-.05em}.budget-total{color:var(--muted);font-size:12px}.progress-track{height:9px;margin-top:13px;overflow:hidden;border-radius:20px;background:#edf1ee}.progress-fill{width:0;height:100%;border-radius:inherit;background:var(--green);transition:width .3s ease}.progress-fill.over{background:var(--red)}.budget-foot{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--muted);font-size:11px}.budget-foot strong{color:var(--ink)}
+    .category-list{display:grid;gap:13px;margin-top:19px}.category-row{display:grid;grid-template-columns:minmax(80px,1fr) 1.25fr auto;align-items:center;gap:11px;font-size:11px}.category-name{overflow:hidden;color:#596761;text-overflow:ellipsis;white-space:nowrap}.category-track{height:6px;overflow:hidden;border-radius:20px;background:#eff2ef}.category-fill{height:100%;border-radius:inherit;background:#76ad96}.category-value{color:#52615b;font-weight:650;text-align:right}    .daily-panel{grid-column:1/-1}.daily-list{display:grid;gap:11px;margin-top:19px}.daily-row{display:grid;grid-template-columns:86px minmax(110px,1fr) auto;align-items:center;gap:12px;font-size:11px}.daily-date{color:#5d6b68;font-weight:640}.weekly-panel{grid-column:1/-1}.weekly-list{display:grid;gap:11px;margin-top:19px}.weekly-row{display:grid;grid-template-columns:146px minmax(110px,1fr) auto;align-items:center;gap:12px;font-size:11px}.weekly-label{color:#5d6b68;font-weight:640}.daily-track{height:7px;overflow:hidden;border-radius:20px;background:#eff2ef}.daily-fill{height:100%;border-radius:inherit;background:#d78775}.empty-hint{margin:19px 0 0;color:var(--muted);font-size:12px}    .savings-panel{grid-column:1/-1}.savings-panel .progress-track{margin-top:18px}.sources-panel{grid-column:1/-1}
+    .transactions-panel{grid-column:1/-1;padding:22px 23px 8px}.history-controls{display:flex;align-items:center;gap:8px}.input,.select{min-height:38px;padding:0 11px;border:1px solid var(--line);border-radius:10px;outline:0;background:white;color:var(--ink);font-size:12px}.input:focus,.select:focus{border-color:#83b69e;box-shadow:0 0 0 3px #24745d14}.search{width:165px}.table-wrap{margin-top:17px;overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th{padding:0 12px 11px;color:#89948f;font-size:10px;font-weight:650;letter-spacing:.06em;text-transform:uppercase}td{padding:13px 12px;border-top:1px solid #f0f2f0;color:#52605a;font-size:12px}td:first-child,th:first-child{padding-left:0}.transaction-name{color:var(--ink);font-weight:650}.transaction-note{display:block;max-width:260px;margin-top:3px;overflow:hidden;color:#96a09b;font-size:10px;text-overflow:ellipsis;white-space:nowrap}.type-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:650}    .type-pill.income{background:var(--green-soft);color:var(--green)}.type-pill.expense{background:var(--red-soft);color:var(--red)}.type-pill.transfer{background:#edf1ff;color:#5663a3}.amount-cell{font-weight:700;white-space:nowrap}.amount-cell.income{color:var(--green)}.amount-cell.expense{color:#495750}.amount-cell.transfer{color:#5663a3}.delete-btn{padding:6px 8px;border:0;border-radius:8px;background:transparent;color:#a4ada8;font-size:11px}.delete-btn:hover{background:var(--red-soft);color:var(--red)}.empty-row{padding:30px 12px;color:var(--muted);text-align:center}
+    .settings-panel{grid-column:1/-1;padding:24px}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:21px}.setting-label{display:block;margin-bottom:9px;color:#596761;font-size:12px;font-weight:650}.category-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.category-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 9px 7px 11px;border:1px solid var(--line);border-radius:20px;background:white;color:#54615b;font-size:11px}.category-chip button{padding:0;border:0;background:none;color:#a0aaa4;font-size:14px;line-height:1}.category-chip button:hover{color:var(--red)}.category-chip button.category-edit{font-size:11px}.category-chip button.category-edit:hover{color:var(--green)}.inline-form{display:flex;gap:7px}.inline-form .input{flex:1;min-width:0}.settings-actions{display:flex;justify-content:flex-end;margin-top:20px}.settings-note{margin-top:10px;color:var(--muted);font-size:11px;line-height:1.5}.footer{padding-top:19px;color:#a1aaa5;font-size:10px;text-align:center}
+    dialog{width:min(460px,calc(100% - 28px));padding:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 25px 90px #12251d38}dialog::backdrop{background:#14221d73;backdrop-filter:blur(3px)}.dialog-content{padding:24px}    .dialog-head{display:flex;align-items:start;justify-content:space-between;margin-bottom:20px}.dialog-head h2{margin:0;font-size:20px;letter-spacing:-.04em}.dialog-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.close-btn{width:32px;height:32px;border:0;border-radius:10px;background:#f2f5f3;color:#66736c;font-size:18px}.form-grid{display:grid;gap:14px}.form-field label{display:block;margin:0 0 7px;color:#596761;font-size:11px;font-weight:650}.form-field .input,.form-field .select{width:100%;min-height:42px;font-size:13px}.type-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.type-choice{min-height:40px;border:1px solid var(--line);border-radius:10px;background:white;color:#78847e;font-size:12px;font-weight:650}.type-choice.active[data-type=income]{border-color:#8bc3a5;background:var(--green-soft);color:var(--green)}.type-choice.active[data-type=expense]{border-color:#e8aaa2;background:var(--red-soft);color:var(--red)}.type-choice.active[data-type=transfer]{border-color:#b7bee8;background:#edf1ff;color:#5663a3}.dialog-actions{display:flex;gap:8px;margin-top:20px}.dialog-actions .btn{flex:1}.toast{position:fixed;right:24px;bottom:24px;z-index:5;max-width:calc(100% - 48px);padding:12px 16px;transform:translateY(12px);border-radius:12px;background:#203d31;color:white;font-size:12px;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow)}.toast.show{transform:translateY(0);opacity:1}.toast.error{background:#a8443c}.loading{padding:60px 20px;color:var(--muted);text-align:center}
+    .monthly-recap-panel{grid-column:1/-1}.monthly-recap-table td{white-space:nowrap}.monthly-recap-table .positive{color:var(--green);font-weight:700}.monthly-recap-table .negative{color:var(--red);font-weight:700}
+    @media(max-width:900px){.app{padding:27px 24px 45px}.budget-panel,.spending-panel{grid-column:span 6}.search{width:135px}}
+    @media(max-width:650px){.app{padding:19px 15px 34px}.topbar{margin-bottom:29px}.brand-mark{width:38px;height:38px}.today{display:none}.top-actions{gap:7px}.top-actions .btn{min-height:39px;padding:0 10px;font-size:11px}.welcome{align-items:start;gap:12px}.welcome .btn{padding:0 11px;white-space:nowrap}.stat{grid-column:1/-1;min-height:128px;padding:18px 19px}.stat-value{margin-top:10px;font-size:25px}.budget-panel,.spending-panel{grid-column:1/-1}.transactions-panel{padding:19px 15px 7px}.panel-heading.history-heading{align-items:start;flex-direction:column}.history-controls{width:100%}.search{flex:1;width:0}.history-controls .select{max-width:125px}th,td{padding-right:8px;padding-left:8px}.settings-grid{grid-template-columns:1fr;gap:24px}.footer{line-height:1.6}}
+  </style>
+  <style>
+    :root[data-accent="blue"]{--green:#3478c8;--green-dark:#245ca3;--green-soft:#eaf2ff}
+    :root[data-accent="purple"]{--green:#7855bd;--green-dark:#5a3e98;--green-soft:#f1ebfc}
+    :root[data-accent="rose"]{--green:#c25175;--green-dark:#9d3d5c;--green-soft:#fbeaf0}
+    :root[data-theme="dark"]{color-scheme:dark;--ink:#e8eeeb;--muted:#a0ada7;--line:#33423b;--paper:#202b26;--canvas:#151d19;--green-soft:#253c31;--red-soft:#422b29;--shadow:0 14px 38px rgba(0,0,0,.18)}
+    :root[data-theme="dark"] .stat.primary{background:linear-gradient(128deg,var(--green-dark),var(--green))}
+    :root[data-theme="dark"] .btn:not(.btn-primary),:root[data-theme="dark"] .input,:root[data-theme="dark"] .select,:root[data-theme="dark"] .category-chip,:root[data-theme="dark"] .type-choice,:root[data-theme="dark"] .month-chip{border-color:var(--line);background:var(--paper);color:var(--ink)}
+    :root[data-theme="dark"] td{border-top-color:var(--line);color:var(--muted)}
+    :root[data-theme="dark"] th,:root[data-theme="dark"] .category-name,:root[data-theme="dark"] .category-value,:root[data-theme="dark"] .daily-date,:root[data-theme="dark"] .weekly-label,:root[data-theme="dark"] .setting-label,:root[data-theme="dark"] .form-field label{color:var(--muted)}
+    :root[data-theme="dark"] .progress-track,:root[data-theme="dark"] .category-track,:root[data-theme="dark"] .daily-track{background:#303d36}
+    :root[data-theme="dark"] .category-fill{background:var(--green)}
+    :root[data-theme="dark"] .close-btn{background:#303d36;color:var(--ink)}
+    .brand-mark{background:var(--green);box-shadow:0 7px 18px color-mix(in srgb,var(--green) 20%,transparent)}
+    .stat.primary{background:linear-gradient(128deg,var(--green-dark),var(--green))}
+    .category-fill{background:var(--green)}
+    .appearance-panel{margin-top:24px;padding-top:21px;border-top:1px solid var(--line)}
+    .appearance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+    .appearance-control .setting-label{margin-bottom:7px}
+    .appearance-control .select{width:100%;min-height:42px}
+    .appearance-actions{display:flex;justify-content:flex-end;margin-top:15px}
+    .recurring-panel{margin-top:24px;padding-top:21px;border-top:1px solid var(--line)}
+    .recurring-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:17px}
+    .recurring-form-grid .form-field label{display:block;margin:0 0 7px;color:#596761;font-size:11px;font-weight:650}
+    .recurring-form-grid .input,.recurring-form-grid .select{width:100%;min-height:42px}
+    .recurring-form-actions{display:flex;align-items:center;gap:8px;grid-column:1/-1}
+    .recurring-list{display:grid;gap:9px;margin-top:15px}
+    .recurring-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px}
+    .recurring-item-details{min-width:0}
+    .recurring-item-title{color:var(--ink);font-size:12px;font-weight:700}
+    .recurring-item-meta{margin-top:4px;color:var(--muted);font-size:11px;line-height:1.5}
+    .recurring-item-actions{display:flex;flex-shrink:0;gap:6px}
+    .recurring-empty{margin:15px 0 0;color:var(--muted);font-size:12px}
+    :root[data-theme="dark"] .recurring-form-grid .form-field label{color:var(--muted)}
+    .type-pill.recurring{background:#fff4dc;color:#946515}
+    :root[data-theme="dark"] .type-pill.recurring{background:#433a26;color:#f0cf7d}
+    dialog#transaction-dialog{width:min(720px,calc(100% - 28px));max-height:calc(100% - 28px);overflow:auto}
+    .transaction-entries{display:grid;gap:12px}
+    .transaction-entry{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px}
+    .transaction-entry-head{display:flex;align-items:center;justify-content:space-between}
+    .transaction-entry-title{font-size:12px;font-weight:700}
+    .transaction-entry .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .transaction-entry .type-switch{grid-column:1/-1}
+    .transaction-entry .type-choice{padding:0 6px}
+    .transaction-entry .form-field[hidden]{display:none}
+    .batch-date{margin-bottom:14px}
+    .batch-add{width:100%;margin-top:12px}
+    :root[data-density="compact"] .app{padding-top:24px}
+    :root[data-density="compact"] .grid{gap:12px}
+    :root[data-density="compact"] .card{border-radius:15px}
+    :root[data-density="compact"] .stat{min-height:126px;padding:18px}
+    :root[data-density="compact"] .panel,:root[data-density="compact"] .transactions-panel{padding:18px}
+    :root[data-density="compact"] .category-list,:root[data-density="compact"] .daily-list,:root[data-density="compact"] .weekly-list{gap:9px;margin-top:14px}
+    :root[data-density="compact"] td{padding-top:9px;padding-bottom:9px}
+    .card{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+    @media(hover:hover){.card:not(.stat.primary):hover{border-color:color-mix(in srgb,var(--green) 22%,var(--line));box-shadow:0 16px 42px rgba(25,49,40,.09);transform:translateY(-2px)}}
+    :focus-visible{outline:3px solid color-mix(in srgb,var(--green) 42%,transparent);outline-offset:2px}
+    @media(max-width:650px){.appearance-grid,.recurring-form-grid{grid-template-columns:1fr}.appearance-actions{justify-content:stretch}.appearance-actions .btn{width:100%}.recurring-form-actions{grid-column:auto}.recurring-item{align-items:flex-start;flex-direction:column}.recurring-item-actions{width:100%}.recurring-item-actions .btn{flex:1}.transaction-entry .form-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Dompet Kampus beranda"><span class="brand-mark" aria-hidden="true">↗</span><span><span class="brand-name">dompet kampus</span><span class="brand-sub">atur uang, fokus kuliah</span></span></a>
+      <div class="top-actions"><span class="today" id="today-label"></span><button class="btn" id="settings-link" type="button"><span class="icon" aria-hidden="true">⚙</span> Pengaturan</button><button class="btn btn-primary" id="add-top" type="button"><span class="icon" aria-hidden="true">＋</span> Catat transaksi</button></div>
+    </header>
+    <section id="app-content" aria-live="polite"><div class="loading">Menyiapkan catatan keuanganmu…</div></section>
+    <div class="footer">Data tersimpan secara lokal di perangkat ini · tidak dikirim ke layanan lain</div>
+  </main>
+  <dialog id="transaction-dialog">
+    <form class="dialog-content" id="transaction-form">
+      <div class="dialog-head"><div><h2>Catat transaksi</h2><p>Tambahkan beberapa pemasukan, pengeluaran, atau transfer pada tanggal yang sama.</p></div><button class="close-btn" id="close-dialog" type="button" aria-label="Tutup">×</button></div>
+      <div class="form-field batch-date"><label for="transaction-date">Tanggal untuk semua transaksi</label><input class="input" id="transaction-date" type="date" required></div>
+      <div class="transaction-entries" id="transaction-entries"></div>
+      <button class="btn batch-add" id="add-transaction-entry" type="button">＋ Tambah data transaksi</button>
+      <div class="dialog-actions"><button class="btn" id="cancel-dialog" type="button">Batal</button><button class="btn btn-primary" type="submit">Simpan semua transaksi</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script>
+    const state={transactions:[],settings:{categories:[],budgets:{},savings_target:0,accounts:[]},accountBalances:{},filter:"all",search:""};
+    const appearanceKey="dompet-kampus-appearance",appearanceChoices={theme:["light","dark"],accent:["green","blue","purple","rose"],density:["comfortable","compact"]};
+    function loadAppearance(){try{const saved=JSON.parse(localStorage.getItem(appearanceKey)||"{}");return Object.fromEntries(Object.entries(appearanceChoices).map(([key,choices])=>[key,choices.includes(saved[key])?saved[key]:(key==="density"?"comfortable":key==="accent"?"green":"light")]))}catch(error){console.error("Pengaturan tampilan tidak dapat dibaca.",error);return{theme:"light",accent:"green",density:"comfortable"}}}
+    let appearance=loadAppearance();
+    function applyAppearance(settings){document.documentElement.dataset.theme=settings.theme;document.documentElement.dataset.accent=settings.accent;document.documentElement.dataset.density=settings.density;document.querySelectorAll("[data-appearance]").forEach(control=>{control.value=settings[control.dataset.appearance]})}
+    applyAppearance(appearance);
+    const currency=new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0});
+    const monthNames=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+    const appContent=document.querySelector("#app-content"),dialog=document.querySelector("#transaction-dialog"),transactionForm=document.querySelector("#transaction-form");
+    const today=localDateString(new Date()),currentMonth=today.slice(0,7);let toastTimer;
+    function localDateString(value){return `${value.getFullYear()}-${String(value.getMonth()+1).padStart(2,"0")}-${String(value.getDate()).padStart(2,"0")}`}
+    function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c])}
+    function rupiah(value){return currency.format(value||0)}
+    function monthLabel(month){const [year,number]=month.split("-");return `${monthNames[Number(number)-1]} ${year}`}
+    function transactionsForMonth(month){return state.transactions.filter(item=>item.date&&item.date.startsWith(month))}
+    function notify(message,isError=false){const toast=document.querySelector("#toast");toast.textContent=message;toast.classList.toggle("error",isError);toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove("show"),3000)}
+    async function api(url,options={}){const response=await fetch(url,{...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});const result=await response.json();if(!response.ok)throw new Error(result.error||"Permintaan tidak dapat diproses.");return result}
+    function render(){
+      const allIncome=state.transactions.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0),allExpense=state.transactions.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0),balance=allIncome-allExpense;
+      const monthly=transactionsForMonth(currentMonth),monthIncome=monthly.filter(x=>x.type==="income").reduce((s,x)=>s+x.amount,0),monthExpense=monthly.filter(x=>x.type==="expense").reduce((s,x)=>s+x.amount,0),budget=state.settings.budgets[currentMonth]||0,remaining=budget-monthExpense,usage=budget?Math.min(monthExpense/budget*100,100):0;
+      const savingsTarget=state.settings.savings_target||0,savingsProgress=savingsTarget?Math.min(Math.max(balance,0)/savingsTarget*100,100):0;
+      const byCategory=new Map();monthly.filter(x=>x.type==="expense").forEach(x=>byCategory.set(x.category,(byCategory.get(x.category)||0)+x.amount));
+      const categoryRows=[...byCategory.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([name,amount])=>`<div class="category-row"><span class="category-name" title="${escapeHtml(name)}">${escapeHtml(name)}</span><div class="category-track"><div class="category-fill" style="width:${Math.max(4,amount/monthExpense*100)}%"></div></div><span class="category-value">${rupiah(amount)}</span></div>`).join("")||'<p class="empty-hint">Belum ada pengeluaran bulan ini. Setiap langkah kecil tetap berarti.</p>';
+      const dailyByDate=new Map();monthly.filter(x=>x.type==="expense").forEach(x=>dailyByDate.set(x.date,(dailyByDate.get(x.date)||0)+x.amount));
+      const dailyEntries=[...dailyByDate.entries()].sort((a,b)=>b[0].localeCompare(a[0]));
+      const maxDailyExpense=dailyEntries.length?Math.max(...dailyEntries.map(([,amount])=>amount)):1;
+      const dailyRows=dailyEntries.slice(0,7).map(([date,amount])=>{const dateText=new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short"}).format(new Date(`${date}T12:00:00`));return `<div class="daily-row"><span class="daily-date">${escapeHtml(dateText)}</span><div class="daily-track"><div class="daily-fill" style="width:${Math.max(5,amount/maxDailyExpense*100)}%"></div></div><span class="category-value">${rupiah(amount)}</span></div>`;}).join("")||'<p class="empty-hint">Belum ada catatan pengeluaran harian untuk bulan ini.</p>';
+      const weeklyByDate=new Map();monthly.filter(x=>x.type==="expense").forEach(x=>{const date=new Date(`${x.date}T12:00:00`);const monday=new Date(date);const dayOfWeek=date.getDay();const diff=dayOfWeek===0?-6:1-dayOfWeek;monday.setDate(date.getDate()+diff);const key=localDateString(monday);weeklyByDate.set(key,(weeklyByDate.get(key)||0)+x.amount);});
+      const weeklyEntries=[...weeklyByDate.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+      const maxWeeklyExpense=weeklyEntries.length?Math.max(...weeklyEntries.map(([,amount])=>amount)):1;
+      const weeklyRows=weeklyEntries.map(([weekStart,amount])=>{const start=new Date(`${weekStart}T12:00:00`);const end=new Date(start);end.setDate(start.getDate()+6);const weekLabel=`${new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short"}).format(start)} - ${new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short"}).format(end)}`;return `<div class="weekly-row"><span class="weekly-label">${escapeHtml(weekLabel)}</span><div class="daily-track"><div class="daily-fill" style="width:${Math.max(5,amount/maxWeeklyExpense*100)}%"></div></div><span class="category-value">${rupiah(amount)}</span></div>`;}).join("")||'<p class="empty-hint">Belum ada total pengeluaran per pekan untuk bulan ini.</p>';
+      const accountRows=state.settings.accounts.map(account=>`<div class="category-row"><span class="category-name" title="${escapeHtml(account)}">${escapeHtml(account)}</span><div class="category-track"><div class="category-fill" style="width:${Math.max(0,Math.min(Math.abs(state.accountBalances[account]||0)/Math.max(...Object.values(state.accountBalances).map(Math.abs),1)*100,100))}%"></div></div><span class="category-value">${rupiah(state.accountBalances[account]||0)}</span></div>`).join("");
+      const monthlyTotals=new Map();
+      state.transactions.forEach(transaction=>{
+        if(typeof transaction.date!=="string"||!/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(transaction.date))return;
+        const month=transaction.date.slice(0,7),totals=monthlyTotals.get(month)||{income:0,expense:0,transfer:0};
+        if(transaction.type==="income")totals.income+=transaction.amount;
+        else if(transaction.type==="expense")totals.expense+=transaction.amount;
+        else if(transaction.type==="transfer")totals.transfer+=transaction.amount;
+        monthlyTotals.set(month,totals);
+      });
+      const monthlyRecapRows=[...monthlyTotals.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([month,totals])=>{
+        const net=totals.income-totals.expense;
+        return `<tr><td class="transaction-name">${escapeHtml(monthLabel(month))}</td><td class="amount-cell income">${rupiah(totals.income)}</td><td class="amount-cell expense">${rupiah(totals.expense)}</td><td class="${net>=0?"positive":"negative"}">${rupiah(net)}</td><td class="amount-cell transfer">${rupiah(totals.transfer)}</td></tr>`;
+      }).join("")||'<tr><td class="empty-row" colspan="5">Belum ada transaksi untuk direkap.</td></tr>';
+      appContent.innerHTML=`
+        <section class="welcome"><div><p class="eyebrow">Ringkasan keuangan</p><h1>Halo, pejuang kampus 👋</h1><p>Ini ringkasan uangmu untuk ${escapeHtml(monthLabel(currentMonth))}.</p></div><button class="btn btn-primary" id="add-main" type="button"><span class="icon">＋</span> Transaksi baru</button></section>
+        <div class="grid">
+          <article class="card stat primary"><div class="stat-label">Saldo keseluruhan <span class="stat-icon">◈</span></div><div class="stat-value">${rupiah(allIncome-allExpense)}</div><div class="stat-caption">Akumulasi dari semua transaksi yang tercatat</div></article>
+          <article class="card stat"><div class="stat-label">Pemasukan bulan ini <span class="stat-icon">↙</span></div><div class="stat-value">${rupiah(monthIncome)}</div><div class="stat-caption">${monthly.filter(x=>x.type==="income").length} transaksi · ${escapeHtml(monthLabel(currentMonth))}</div></article>
+          <article class="card stat"><div class="stat-label">Pengeluaran bulan ini <span class="stat-icon">↗</span></div><div class="stat-value">${rupiah(monthExpense)}</div><div class="stat-caption">${monthly.filter(x=>x.type==="expense").length} transaksi · ${escapeHtml(monthLabel(currentMonth))}</div></article>
+          <article class="card panel budget-panel"><div class="panel-heading"><div><h2 class="panel-title">Anggaran bulanan</h2><p class="panel-subtitle">Pantau batas pengeluaranmu</p></div><span class="month-chip">${escapeHtml(monthLabel(currentMonth))}</span></div>
+            <div class="budget-amounts"><span class="budget-spent">${rupiah(monthExpense)}</span><span class="budget-total">/ ${budget?rupiah(budget):"belum diatur"}</span></div><div class="progress-track" role="progressbar" aria-label="Pemakaian anggaran" aria-valuenow="${budget?Math.round(monthExpense/budget*100):0}" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill ${budget&&monthExpense>budget?"over":""}" style="width:${usage}%"></div></div>
+            <div class="budget-foot"><span>${budget?(remaining>=0?`Sisa anggaran <strong>${rupiah(remaining)}</strong>`:`<strong>Melebihi ${rupiah(Math.abs(remaining))}</strong> dari anggaran`):"Atur batas pengeluaran di pengaturan"}</span><span>${budget?`${Math.round(monthExpense/budget*100)}% terpakai`:"—"}</span></div></article>
+          <article class="card panel daily-panel"><div class="panel-heading"><div><h2 class="panel-title">Pengeluaran per hari</h2><p class="panel-subtitle">Catatan pengeluaran harian bulan ini</p></div><span class="month-chip">${dailyEntries.length ? `${dailyEntries.length} hari` : "Belum ada"}</span></div><div class="daily-list">${dailyRows}</div></article>
+          <article class="card panel weekly-panel"><div class="panel-heading"><div><h2 class="panel-title">Total pengeluaran per pekan</h2><p class="panel-subtitle">Ringkasan pengeluaran mingguan bulan ini</p></div><span class="month-chip">${weeklyEntries.length ? `${weeklyEntries.length} pekan` : "Belum ada"}</span></div><div class="weekly-list">${weeklyRows}</div></article>
+          <article class="card panel spending-panel"><div class="panel-heading"><div><h2 class="panel-title">Pengeluaran per kategori</h2><p class="panel-subtitle">Bulan ini, dari total ${rupiah(monthExpense)}</p></div><span class="month-chip">${byCategory.size ? `${byCategory.size} kategori` : "Belum ada"}</span></div><div class="category-list">${categoryRows}</div></article>
+          <article class="card panel sources-panel"><div class="panel-heading"><div><h2 class="panel-title">Saldo per rekening/dompet</h2><p class="panel-subtitle">Saldo dihitung dari pemasukan, pengeluaran, dan transfer</p></div><span class="month-chip">Total ${rupiah(balance)}</span></div><div class="category-list">${accountRows}</div></article>
+          <article class="card panel savings-panel"><div class="panel-heading"><div><h2 class="panel-title">Target tabungan</h2><p class="panel-subtitle">${savingsTarget?`Target ${rupiah(savingsTarget)} · progres dihitung dari saldo bersih`: "Atur target tabungan di pengaturan"}</p></div><span class="month-chip">${savingsTarget?`${Math.round(savingsProgress)}% tercapai`:"Belum diatur"}</span></div><div class="budget-amounts"><span class="budget-spent">${rupiah(Math.max(balance,0))}</span><span class="budget-total">/ ${savingsTarget?rupiah(savingsTarget):"—"}</span></div><div class="progress-track" role="progressbar" aria-label="Progres target tabungan" aria-valuenow="${Math.round(savingsProgress)}" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" style="width:${savingsProgress}%"></div></div><div class="budget-foot"><span>${savingsTarget?`Sisa target <strong>${rupiah(Math.max(savingsTarget-Math.max(balance,0),0))}</strong>`:"Isi target di pengaturan untuk mulai memantau progres."}</span><span>${savingsTarget&&balance>=savingsTarget?"Target tercapai":""}</span></div></article>
+          <section class="card panel monthly-recap-panel"><div class="panel-heading"><div><h2 class="panel-title">Rekap per bulan</h2><p class="panel-subtitle">Perbandingan pemasukan dan pengeluaran · transfer tidak memengaruhi selisih</p></div><span class="month-chip">${monthlyTotals.size} bulan</span></div>
+            <div class="table-wrap"><table class="monthly-recap-table"><thead><tr><th>Bulan</th><th>Pemasukan</th><th>Pengeluaran</th><th>Selisih bersih</th><th>Transfer</th></tr></thead><tbody>${monthlyRecapRows}</tbody></table></div></section>
+          <section class="card transactions-panel"><div class="panel-heading history-heading"><div><h2 class="panel-title">Riwayat transaksi</h2><p class="panel-subtitle">${state.transactions.length} transaksi tersimpan</p></div>
+            <div class="history-controls"><input class="input search" id="search-transactions" type="search" placeholder="Cari transaksi…" value="${escapeHtml(state.search)}" aria-label="Cari transaksi"><select class="select" id="filter-transactions" aria-label="Filter transaksi"><option value="all" ${state.filter==="all"?"selected":""}>Semua</option><option value="income" ${state.filter==="income"?"selected":""}>Pemasukan</option><option value="expense" ${state.filter==="expense"?"selected":""}>Pengeluaran</option><option value="transfer" ${state.filter==="transfer"?"selected":""}>Transfer</option></select><button class="btn btn-small" id="export-csv" type="button" title="Unduh riwayat sebagai CSV">↓ CSV</button></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Transaksi</th><th>Kategori / Rekening</th><th>Tanggal</th><th>Jumlah</th><th></th></tr></thead><tbody id="transaction-rows"></tbody></table></div></section>
+          <section class="card settings-panel" id="settings-panel"><div class="panel-heading"><div><h2 class="panel-title">Sesuaikan dompetmu</h2><p class="panel-subtitle">Atur kategori dan anggaran sesuai kebutuhan kuliahmu.</p></div></div>
+            <div class="settings-grid"><div><label class="setting-label" for="new-category">Kategori transaksi</label><div class="category-chips" id="category-chips"></div><form class="inline-form" id="category-form"><input class="input" id="new-category" type="text" maxlength="60" placeholder="Misal: Buku atau organisasi" aria-label="Nama kategori baru"><button class="btn btn-small" type="submit">＋ Tambah</button></form><p class="settings-note">Kategori yang dihapus tetap terlihat pada transaksi lama. Maksimal 40 kategori.</p></div>
+            <div><label class="setting-label" for="monthly-budget">Anggaran pengeluaran ${escapeHtml(monthLabel(currentMonth))}</label><form class="inline-form" id="budget-form"><input class="input" id="monthly-budget" type="number" min="0" step="1" placeholder="Contoh: 1500000" value="${budget||""}" aria-label="Anggaran bulanan dalam rupiah"><button class="btn btn-small" type="submit">Simpan</button></form><p class="settings-note">Isi 0 atau kosongkan untuk menghapus anggaran bulan ini. Anggaran bisa diperbarui kapan saja.</p></div>
+            <div><label class="setting-label" for="savings-target">Target tabungan (rupiah)</label><form class="inline-form" id="savings-form"><input class="input" id="savings-target" type="number" min="0" max="1000000000000" step="1" placeholder="Contoh: 5000000" value="${savingsTarget||""}" aria-label="Target tabungan dalam rupiah"><button class="btn btn-small" type="submit">Simpan</button></form><p class="settings-note">Progres target memakai saldo bersih yang tercatat. Isi 0 atau kosongkan untuk menghapus target.</p></div>
+            <div><label class="setting-label" for="new-account">Rekening / dompet</label><div class="category-chips" id="account-chips"></div><form class="inline-form" id="account-form"><input class="input" id="new-account" type="text" maxlength="60" placeholder="Misal: BCA atau GoPay" aria-label="Nama rekening atau dompet baru"><button class="btn btn-small" type="submit">＋ Tambah</button></form><p class="settings-note">Rekening yang memiliki transaksi tidak dapat dihapus. Maksimal 40 sumber saldo.</p></div>
+            </div>
+            <div class="recurring-panel"><div class="panel-heading"><div><h3 class="panel-title">Pengeluaran otomatis</h3><p class="panel-subtitle">Jadwal terlewat akan dicatat saat aplikasi dibuka. Ini pencatatan di dompet, bukan pembayaran dari rekening.</p></div></div>
+              <div class="recurring-list" id="recurring-expenses"></div>
+              <form id="recurring-form"><input type="hidden" id="recurring-id"><div class="recurring-form-grid">
+                <div class="form-field"><label for="recurring-amount">Jumlah (rupiah)</label><input class="input" id="recurring-amount" type="number" min="1" max="1000000000000" step="1" placeholder="Contoh: 150000" required></div>
+                <div class="form-field"><label for="recurring-category">Kategori</label><select class="select" id="recurring-category" required></select></div>
+                <div class="form-field"><label for="recurring-account">Rekening / dompet</label><select class="select" id="recurring-account" required></select></div>
+                <div class="form-field"><label for="recurring-frequency">Frekuensi</label><select class="select" id="recurring-frequency"><option value="daily">Setiap hari</option><option value="weekly">Setiap minggu</option><option value="monthly" selected>Setiap bulan</option><option value="yearly">Setiap tahun</option></select></div>
+                <div class="form-field"><label for="recurring-start-date">Tanggal pertama jatuh tempo</label><input class="input" id="recurring-start-date" type="date" required></div>
+                <div class="form-field"><label for="recurring-note">Catatan (opsional)</label><input class="input" id="recurring-note" type="text" maxlength="240" placeholder="Misal: Bayar kos"></div>
+                <div class="recurring-form-actions"><button class="btn btn-primary btn-small" id="recurring-submit" type="submit">＋ Tambah jadwal</button><button class="btn btn-small" id="recurring-cancel" type="button" hidden>Batal</button></div>
+              </div></form>
+            </div>
+            <div class="appearance-panel"><div class="panel-heading"><div><h3 class="panel-title">Tampilan aplikasi</h3><p class="panel-subtitle">Atur nuansa dan kenyamanan tampilan sesuai seleramu. Pilihan ini tersimpan di browser ini.</p></div></div>
+              <div class="appearance-grid">
+                <div class="appearance-control"><label class="setting-label" for="appearance-theme">Mode tampilan</label><select class="select" id="appearance-theme" data-appearance="theme"><option value="light">Terang</option><option value="dark">Gelap</option></select></div>
+                <div class="appearance-control"><label class="setting-label" for="appearance-accent">Warna aksen</label><select class="select" id="appearance-accent" data-appearance="accent"><option value="green">Hijau</option><option value="blue">Biru</option><option value="purple">Ungu</option><option value="rose">Merah muda</option></select></div>
+                <div class="appearance-control"><label class="setting-label" for="appearance-density">Jarak antarelemen</label><select class="select" id="appearance-density" data-appearance="density"><option value="comfortable">Lega</option><option value="compact">Ringkas</option></select></div>
+              </div>
+              <div class="appearance-actions"><button class="btn btn-small" id="reset-appearance" type="button">Kembalikan tampilan awal</button></div>
+            </div>
+          </section>
+        </div>`;
+      renderTransactions();renderSettings();
+      document.querySelector("#add-main").addEventListener("click",openTransactionDialog);
+      document.querySelector("#search-transactions").addEventListener("input",e=>{state.search=e.target.value;renderTransactions()});
+      document.querySelector("#filter-transactions").addEventListener("change",e=>{state.filter=e.target.value;renderTransactions()});
+      document.querySelector("#export-csv").addEventListener("click",exportCsv);
+      document.querySelector("#category-form").addEventListener("submit",addCategory);
+      document.querySelector("#account-form").addEventListener("submit",addAccount);
+      document.querySelector("#budget-form").addEventListener("submit",saveBudget);
+      document.querySelector("#savings-form").addEventListener("submit",saveSavingsTarget);
+      document.querySelectorAll("[data-appearance]").forEach(control=>control.addEventListener("change",saveAppearance));
+      document.querySelector("#reset-appearance").addEventListener("click",resetAppearance);
+      document.querySelector("#recurring-form").addEventListener("submit",saveRecurringExpense);
+      document.querySelector("#recurring-cancel").addEventListener("click",resetRecurringForm);
+      document.querySelector("#recurring-start-date").min=today;
+      document.querySelector("#recurring-start-date").value=today;
+      document.querySelector("#recurring-category").innerHTML=state.settings.categories.map(category=>`<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join("");
+      document.querySelector("#recurring-account").innerHTML=state.settings.accounts.map(account=>`<option value="${escapeHtml(account)}">${escapeHtml(account)}</option>`).join("");
+      renderRecurringExpenses();
+    }
+    function recurringFrequencyLabel(frequency){return{daily:"Harian",weekly:"Mingguan",monthly:"Bulanan",yearly:"Tahunan"}[frequency]}
+    function renderRecurringExpenses(){
+      const list=document.querySelector("#recurring-expenses");
+      list.innerHTML=state.settings.recurring_expenses.map(expense=>`<div class="recurring-item"><div class="recurring-item-details"><div class="recurring-item-title">${escapeHtml(expense.note||expense.category)} · ${rupiah(expense.amount)}</div><div class="recurring-item-meta">${escapeHtml(expense.category)} · ${escapeHtml(expense.account)} · ${recurringFrequencyLabel(expense.frequency)} · ${expense.active?"Berikutnya":"Dijeda"}: ${escapeHtml(new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"long",year:"numeric"}).format(new Date(`${expense.next_date}T12:00:00`)))}</div></div><div class="recurring-item-actions"><button class="btn btn-small" type="button" data-recurring-edit="${escapeHtml(expense.id)}">Ubah</button><button class="btn btn-small" type="button" data-recurring-toggle="${escapeHtml(expense.id)}">${expense.active?"Jeda":"Aktifkan"}</button><button class="btn btn-small" type="button" data-recurring-delete="${escapeHtml(expense.id)}">Hapus</button></div></div>`).join("")||'<p class="recurring-empty">Belum ada jadwal. Tambahkan jadwal di formulir berikut.</p>';
+      list.querySelectorAll("[data-recurring-edit]").forEach(button=>button.addEventListener("click",()=>editRecurringExpense(button.dataset.recurringEdit)));
+      list.querySelectorAll("[data-recurring-toggle]").forEach(button=>button.addEventListener("click",()=>toggleRecurringExpense(button.dataset.recurringToggle)));
+      list.querySelectorAll("[data-recurring-delete]").forEach(button=>button.addEventListener("click",()=>deleteRecurringExpense(button.dataset.recurringDelete)));
+    }
+    function editRecurringExpense(expenseId){
+      const expense=state.settings.recurring_expenses.find(item=>item.id===expenseId);if(!expense)return;
+      document.querySelector("#recurring-id").value=expense.id;document.querySelector("#recurring-amount").value=expense.amount;document.querySelector("#recurring-category").value=expense.category;document.querySelector("#recurring-account").value=expense.account;document.querySelector("#recurring-frequency").value=expense.frequency;document.querySelector("#recurring-start-date").removeAttribute("min");document.querySelector("#recurring-start-date").value=expense.start_date;document.querySelector("#recurring-note").value=expense.note;document.querySelector("#recurring-submit").textContent="Simpan perubahan";document.querySelector("#recurring-cancel").hidden=false;document.querySelector("#recurring-form").scrollIntoView({behavior:"smooth",block:"center"});
+    }
+    function resetRecurringForm(){document.querySelector("#recurring-form").reset();document.querySelector("#recurring-id").value="";document.querySelector("#recurring-start-date").min=today;document.querySelector("#recurring-start-date").value=today;document.querySelector("#recurring-submit").textContent="＋ Tambah jadwal";document.querySelector("#recurring-cancel").hidden=true}
+    async function saveRecurringExpense(event){
+      event.preventDefault();const amount=Number(document.querySelector("#recurring-amount").value),startDate=document.querySelector("#recurring-start-date").value,editingId=document.querySelector("#recurring-id").value;
+      if(!Number.isSafeInteger(amount)||amount<=0||amount>1_000_000_000_000){notify("Jumlah pengeluaran otomatis harus lebih dari Rp0 dan maksimal Rp1 triliun.",true);return}
+      const settings=JSON.parse(JSON.stringify(state.settings)),previous=settings.recurring_expenses.find(item=>item.id===editingId),frequency=document.querySelector("#recurring-frequency").value;
+      if(!startDate||!["daily","weekly","monthly","yearly"].includes(frequency)){notify("Tanggal pertama dan frekuensi jadwal harus valid.",true);return}
+      const cadenceChanged=previous&&(previous.frequency!==frequency||previous.start_date!==startDate);
+      if(cadenceChanged&&startDate<today){notify("Saat mengubah frekuensi atau tanggal mulai, pilih tanggal hari ini atau setelahnya.",true);return}
+      const schedule={id:previous?.id||crypto.randomUUID(),amount,category:document.querySelector("#recurring-category").value,account:document.querySelector("#recurring-account").value,note:document.querySelector("#recurring-note").value.trim(),frequency,start_date:startDate,next_date:previous&&!cadenceChanged?previous.next_date:startDate,active:previous?.active??true};
+      if(previous)settings.recurring_expenses=settings.recurring_expenses.map(item=>item.id===editingId?schedule:item);else{if(settings.recurring_expenses.length>=50){notify("Maksimal 50 jadwal pengeluaran otomatis.",true);return}settings.recurring_expenses.push(schedule)}
+      if(await saveSettings(settings))resetRecurringForm();
+    }
+    async function toggleRecurringExpense(expenseId){const settings=JSON.parse(JSON.stringify(state.settings)),expense=settings.recurring_expenses.find(item=>item.id===expenseId);if(!expense)return;expense.active=!expense.active;await saveSettings(settings)}
+    async function deleteRecurringExpense(expenseId){if(!window.confirm("Hapus jadwal ini? Pengeluaran yang sudah dicatat tidak akan ikut dihapus."))return;const settings=JSON.parse(JSON.stringify(state.settings));settings.recurring_expenses=settings.recurring_expenses.filter(item=>item.id!==expenseId);await saveSettings(settings)}
+    function saveAppearance(event){const key=event.target.dataset.appearance,value=event.target.value;if(!appearanceChoices[key]?.includes(value))return;const updated={...appearance,[key]:value};try{localStorage.setItem(appearanceKey,JSON.stringify(updated));appearance=updated;applyAppearance(appearance);notify("Tampilan berhasil diperbarui.")}catch(error){applyAppearance(appearance);notify(`Pengaturan tampilan tidak dapat disimpan: ${error.message}`,true)}}
+    function resetAppearance(){const defaults={theme:"light",accent:"green",density:"comfortable"};try{localStorage.setItem(appearanceKey,JSON.stringify(defaults));appearance=defaults;applyAppearance(appearance);notify("Tampilan awal berhasil dipulihkan.")}catch(error){applyAppearance(appearance);notify(`Pengaturan tampilan tidak dapat disimpan: ${error.message}`,true)}}
+    function renderTransactions(){
+      const rows=document.querySelector("#transaction-rows");if(!rows)return;
+      const query=state.search.trim().toLocaleLowerCase("id-ID"),visible=state.transactions.filter(x=>state.filter==="all"||x.type===state.filter).filter(x=>`${x.category} ${x.account} ${x.from_account} ${x.to_account} ${x.note}`.toLocaleLowerCase("id-ID").includes(query)).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||b.id.localeCompare(a.id));
+      if(!visible.length){rows.innerHTML=`<tr><td class="empty-row" colspan="5">${state.transactions.length?"Tidak ada transaksi yang cocok dengan pencarian.":"Belum ada transaksi. Yuk, catat transaksi pertamamu!"}</td></tr>`;return}
+      rows.innerHTML=visible.map(x=>{const dateText=x.date?new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"short",year:"numeric"}).format(new Date(`${x.date}T12:00:00`)):"Tanggal belum tersedia",label=x.recurring_id?"Otomatis":x.type==="income"?"Pemasukan":x.type==="expense"?"Pengeluaran":"Transfer",description=x.type==="transfer"?`${x.from_account} → ${x.to_account}`:x.category||"Tanpa kategori",accountLabel=x.type==="transfer"?"Antar rekening":x.account||"Saldo lama",sign=x.type==="income"?"+":x.type==="expense"?"−":"⇄ ";return `<tr><td><span class="transaction-name">${escapeHtml(description)}</span><span class="transaction-note">${escapeHtml(x.note||"—")}</span></td><td>${escapeHtml(accountLabel)}</td><td>${escapeHtml(dateText)}</td><td class="amount-cell ${x.type}">${sign}${rupiah(x.amount)}</td><td><span class="type-pill ${x.type} ${x.recurring_id?"recurring":""}">${label}</span> <button class="delete-btn" type="button" data-delete="${escapeHtml(x.id)}" aria-label="Hapus transaksi ${escapeHtml(description)}">Hapus</button></td></tr>`}).join("");
+      rows.querySelectorAll("[data-delete]").forEach(button=>button.addEventListener("click",()=>deleteTransaction(button.dataset.delete)));
+    }
+    function renderSettings(){
+      const chips=document.querySelector("#category-chips");if(!chips)return;
+      chips.innerHTML=state.settings.categories.map((category,index)=>`<span class="category-chip">${escapeHtml(category)}<button class="category-edit" type="button" data-rename-category="${escapeHtml(category)}" aria-label="Ubah nama kategori ${escapeHtml(category)}">Ubah</button><button type="button" data-category-index="${index}" aria-label="Hapus kategori ${escapeHtml(category)}" ${state.settings.categories.length===1?"disabled":""}>×</button></span>`).join("");
+      chips.querySelectorAll("[data-rename-category]").forEach(button=>button.addEventListener("click",()=>renameCategory(button.dataset.renameCategory)));
+      chips.querySelectorAll("[data-category-index]").forEach(button=>button.addEventListener("click",async()=>{const settings=JSON.parse(JSON.stringify(state.settings));settings.categories.splice(Number(button.dataset.categoryIndex),1);await saveSettings(settings)}));
+      const accountChips=document.querySelector("#account-chips");
+      accountChips.innerHTML=state.settings.accounts.map((account,index)=>`<span class="category-chip">${escapeHtml(account)}<button class="category-edit" type="button" data-rename-account="${escapeHtml(account)}" aria-label="Ubah nama ${escapeHtml(account)}">Ubah</button><button type="button" data-account-index="${index}" aria-label="Hapus ${escapeHtml(account)}" ${state.settings.accounts.length===1?"disabled":""}>×</button></span>`).join("");
+      accountChips.querySelectorAll("[data-rename-account]").forEach(button=>button.addEventListener("click",()=>renameAccount(button.dataset.renameAccount)));
+      accountChips.querySelectorAll("[data-account-index]").forEach(button=>button.addEventListener("click",async()=>{const settings=JSON.parse(JSON.stringify(state.settings));settings.accounts.splice(Number(button.dataset.accountIndex),1);await saveSettings(settings)}));
+    }
+    async function saveSettings(settings=state.settings){
+      const previous=JSON.parse(JSON.stringify(state.settings));state.settings=settings;
+      try{const result=await api("/api/settings",{method:"POST",body:JSON.stringify(state.settings)});state.settings=result.settings}
+      catch(error){state.settings=previous;notify(error.message,true);renderSettings();return false}
+      try{const refreshed=await api("/api/state");state.transactions=refreshed.transactions;state.settings=refreshed.settings;state.accountBalances=refreshed.account_balances;render();notify(refreshed.auto_expenses_created?`${refreshed.auto_expenses_created} pengeluaran otomatis berhasil dicatat.`:"Pengaturan berhasil disimpan.")}
+      catch(error){render();notify(`Pengaturan tersimpan, tetapi data terbaru tidak dapat dimuat: ${error.message}`,true)}
+      return true
+    }
+    async function addCategory(event){
+      event.preventDefault();const field=document.querySelector("#new-category"),category=field.value.trim();if(!category)return;
+      if(state.settings.categories.some(x=>x.toLocaleLowerCase("id-ID")===category.toLocaleLowerCase("id-ID"))){notify("Kategori tersebut sudah ada.",true);return}
+      if(state.settings.categories.length>=40){notify("Maksimal 40 kategori.",true);return}
+      const settings=JSON.parse(JSON.stringify(state.settings));settings.categories.push(category);await saveSettings(settings);
+    }
+    async function addAccount(event){
+      event.preventDefault();const field=document.querySelector("#new-account"),account=field.value.trim();if(!account)return;
+      if(state.settings.accounts.some(x=>x.toLocaleLowerCase("id-ID")===account.toLocaleLowerCase("id-ID"))){notify("Rekening/dompet tersebut sudah ada.",true);return}
+      if(state.settings.accounts.length>=40){notify("Maksimal 40 rekening/dompet.",true);return}
+      const settings=JSON.parse(JSON.stringify(state.settings));settings.accounts.push(account);await saveSettings(settings);
+    }
+    async function renameAccount(oldName){
+      const newName=window.prompt(`Ubah nama rekening/dompet "${oldName}"`,oldName);if(newName===null)return;
+      if(!newName.trim()){notify("Nama rekening/dompet tidak boleh kosong.",true);return}
+      try{await api("/api/accounts/rename",{method:"POST",body:JSON.stringify({old_name:oldName,new_name:newName})});const refreshed=await api("/api/state");state.transactions=refreshed.transactions;state.settings=refreshed.settings;state.accountBalances=refreshed.account_balances;render();notify("Nama rekening/dompet dan riwayatnya berhasil diperbarui.")}
+      catch(error){notify(error.message,true)}
+    }
+    async function renameCategory(oldName){
+      const newName=window.prompt(`Ubah nama kategori "${oldName}"`,oldName);
+      if(newName===null)return;
+      if(!newName.trim()){notify("Nama kategori tidak boleh kosong.",true);return}
+      try{
+        await api("/api/categories/rename",{method:"POST",body:JSON.stringify({old_name:oldName,new_name:newName})});
+        const refreshed=await api("/api/state");state.transactions=refreshed.transactions;state.settings=refreshed.settings;render();notify("Nama kategori dan riwayat transaksinya berhasil diperbarui.");
+      }catch(error){notify(error.message,true)}
+    }
+    async function saveBudget(event){
+      event.preventDefault();const raw=document.querySelector("#monthly-budget").value,amount=raw?Number(raw):0;
+      if(!Number.isSafeInteger(amount)||amount<0||amount>1_000_000_000_000){notify("Anggaran harus berupa angka rupiah yang valid.",true);return}
+      const settings=JSON.parse(JSON.stringify(state.settings));if(amount===0)delete settings.budgets[currentMonth];else settings.budgets[currentMonth]=amount;await saveSettings(settings);
+    }
+    async function saveSavingsTarget(event){
+      event.preventDefault();const raw=document.querySelector("#savings-target").value,amount=raw?Number(raw):0;
+      if(!Number.isSafeInteger(amount)||amount<0||amount>1_000_000_000_000){notify("Target tabungan harus berupa angka rupiah yang valid.",true);return}
+      const settings=JSON.parse(JSON.stringify(state.settings));settings.savings_target=amount;await saveSettings(settings);
+    }
+    function openTransactionDialog(){
+      if(!state.settings.categories.length){notify("Tambahkan minimal satu kategori di pengaturan terlebih dahulu.",true);document.querySelector("#settings-panel").scrollIntoView({behavior:"smooth"});return}
+      if(state.settings.accounts.length<1){notify("Tambahkan minimal satu rekening/dompet di pengaturan terlebih dahulu.",true);document.querySelector("#settings-panel").scrollIntoView({behavior:"smooth"});return}
+      document.querySelector("#transaction-date").value=today;
+      document.querySelector("#transaction-entries").replaceChildren();
+      addTransactionEntry();
+      dialog.showModal();document.querySelector("#transaction-entries input").focus();
+    }
+    function addTransactionEntry(){
+      const entries=document.querySelector("#transaction-entries"),index=entries.children.length+1;
+      const categoryOptions=state.settings.categories.map(value=>`<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("");
+      const accountOptions=state.settings.accounts.map(value=>`<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("");
+      const entry=document.createElement("section");entry.className="transaction-entry";
+      entry.innerHTML=`<div class="transaction-entry-head"><span class="transaction-entry-title">Transaksi ${index}</span>${index>1?'<button class="btn btn-small" type="button" data-entry-action="remove">Hapus</button>':""}</div>
+        <div class="type-switch"><button class="type-choice active" type="button" data-entry-type="expense" aria-pressed="true">− Pengeluaran</button><button class="type-choice" type="button" data-entry-type="income" aria-pressed="false">＋ Pemasukan</button><button class="type-choice" type="button" data-entry-type="transfer" aria-pressed="false">⇄ Transfer</button></div>
+        <div class="form-grid">
+          <div class="form-field"><label>Jumlah (rupiah)</label><input class="input" data-field="amount" type="number" min="1" max="1000000000000" step="1" placeholder="Contoh: 25000" required></div>
+          <div class="form-field" data-field-container="category"><label>Kategori</label><select class="select" data-field="category" required>${categoryOptions}</select></div>
+          <div class="form-field" data-field-container="account"><label>Sumber/rekening</label><select class="select" data-field="account" required>${accountOptions}</select></div>
+          <div class="form-field" data-field-container="from" hidden><label>Dari rekening</label><select class="select" data-field="from">${accountOptions}</select></div>
+          <div class="form-field" data-field-container="to" hidden><label>Ke rekening</label><select class="select" data-field="to">${accountOptions}</select></div>
+          <div class="form-field"><label>Catatan <span style="font-weight:400;color:#98a29d">(opsional)</span></label><input class="input" data-field="note" type="text" maxlength="240" placeholder="Contoh: makan siang setelah kelas"></div>
+        </div>`;
+      entries.append(entry);
+      if(state.settings.accounts.length>1)entry.querySelector('[data-field="to"]').selectedIndex=1;
+    }
+    function setEntryType(entry,type){
+      if(type==="transfer"&&state.settings.accounts.length<2){notify("Tambahkan setidaknya dua rekening/dompet untuk melakukan transfer.",true);return}
+      entry.querySelectorAll("[data-entry-type]").forEach(button=>{const active=button.dataset.entryType===type;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
+      const transfer=type==="transfer";
+      entry.querySelector('[data-field-container="category"]').hidden=transfer;
+      entry.querySelector('[data-field="category"]').required=!transfer;
+      entry.querySelector('[data-field-container="account"]').hidden=transfer;
+      entry.querySelector('[data-field="account"]').required=!transfer;
+      entry.querySelector('[data-field-container="from"]').hidden=!transfer;
+      entry.querySelector('[data-field-container="to"]').hidden=!transfer;
+      entry.querySelector('[data-field="from"]').required=transfer;
+      entry.querySelector('[data-field="to"]').required=transfer;
+    }
+    async function deleteTransaction(id){
+      if(!window.confirm("Hapus transaksi ini? Tindakan ini tidak dapat dibatalkan."))return;
+      try{await api(`/api/transactions/${encodeURIComponent(id)}`,{method:"DELETE"});const refreshed=await api("/api/state");state.transactions=refreshed.transactions;state.settings=refreshed.settings;state.accountBalances=refreshed.account_balances;render();notify("Transaksi berhasil dihapus.")}
+      catch(error){notify(error.message,true)}
+    }
+    function exportCsv(){
+      const rows=[["Tanggal","Jenis","Kategori","Rekening","Jumlah (Rp)","Catatan"]];state.transactions.forEach(x=>rows.push([x.date||"",x.type==="income"?"Pemasukan":x.type==="expense"?"Pengeluaran":"Transfer",x.type==="transfer"?`${x.from_account} → ${x.to_account}`:x.category,x.type==="transfer"?`${x.from_account} → ${x.to_account}`:x.account,String(x.amount),x.note||""]));
+      const csv=rows.map(row=>row.map(value=>`"${String(value).replace(/"/g,'""')}"`).join(",")).join("\r\n"),link=document.createElement("a");
+      link.href=URL.createObjectURL(new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}));link.download=`transaksi-dompet-kampus-${today}.csv`;link.click();URL.revokeObjectURL(link.href);notify("Riwayat transaksi diunduh sebagai CSV.");
+    }
+    document.querySelector("#today-label").textContent=new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+    document.querySelector("#add-top").addEventListener("click",openTransactionDialog);
+    document.querySelector("#add-transaction-entry").addEventListener("click",addTransactionEntry);
+    document.querySelector("#transaction-entries").addEventListener("click",event=>{
+      const entry=event.target.closest(".transaction-entry");if(!entry)return;
+      const typeButton=event.target.closest("[data-entry-type]");
+      if(typeButton){setEntryType(entry,typeButton.dataset.entryType);return}
+      if(event.target.closest('[data-entry-action="remove"]')){
+        entry.remove();
+        document.querySelectorAll(".transaction-entry").forEach((item,index)=>{item.querySelector(".transaction-entry-title").textContent=`Transaksi ${index+1}`;const remove=item.querySelector('[data-entry-action="remove"]');if(index===0&&remove)remove.remove()});
+      }
+    });
+    document.querySelector("#settings-link").addEventListener("click",()=>document.querySelector("#settings-panel")?.scrollIntoView({behavior:"smooth"}));
+    document.querySelector("#close-dialog").addEventListener("click",()=>dialog.close());document.querySelector("#cancel-dialog").addEventListener("click",()=>dialog.close());
+    transactionForm.addEventListener("submit",async event=>{
+      event.preventDefault();const transactionDate=document.querySelector("#transaction-date").value;
+      const transactions=[...document.querySelectorAll(".transaction-entry")].map(entry=>{
+        const type=entry.querySelector("[data-entry-type].active").dataset.entryType,amount=Number(entry.querySelector('[data-field="amount"]').value);
+        const transaction={type,amount,date:transactionDate,note:entry.querySelector('[data-field="note"]').value.trim()};
+        if(type==="transfer"){transaction.from_account=entry.querySelector('[data-field="from"]').value;transaction.to_account=entry.querySelector('[data-field="to"]').value}
+        else{transaction.category=entry.querySelector('[data-field="category"]').value;transaction.account=entry.querySelector('[data-field="account"]').value}
+        return transaction;
+      });
+      if(transactions.some(transaction=>!Number.isSafeInteger(transaction.amount)||transaction.amount<=0||transaction.amount>1_000_000_000_000)){notify("Setiap jumlah harus lebih dari Rp0 dan maksimal Rp1 triliun.",true);return}
+      try{await api("/api/transactions/batch",{method:"POST",body:JSON.stringify({date:transactionDate,transactions})});dialog.close();const refreshed=await api("/api/state");state.transactions=refreshed.transactions;state.settings=refreshed.settings;state.accountBalances=refreshed.account_balances;render();notify(`${transactions.length} transaksi berhasil dicatat.`)}
+      catch(error){notify(error.message,true)}
+    });
+    api("/api/state").then(result=>{state.transactions=result.transactions;state.settings=result.settings;state.accountBalances=result.account_balances;render();if(result.auto_expenses_created)notify(`${result.auto_expenses_created} pengeluaran otomatis berhasil dicatat.`)}).catch(error=>{appContent.innerHTML=`<div class="card loading" role="alert"><strong>Data belum dapat dimuat.</strong><br>${escapeHtml(error.message)}<br><br>Pastikan server dijalankan dari shortcut aplikasi.</div>`});
+  </script>
+</body>
+</html>
